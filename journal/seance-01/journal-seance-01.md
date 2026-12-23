@@ -34,7 +34,7 @@ Une ligne par étape, remplie pendant le travail.
 |---|---|---|---|---|
 |21:00 | 1 | Creation page liste.html | Pas trop de difficulté , juste je comprends pas meta view port| je me suis documenté |
 | | 2 | Compléter page formulaire | pas de difficulté | |
-| | 3 | | | |
+| | 3 | Utilisation bootstrap dans les 2 page formulaire et liste| l'utilisation des class bootstrap, comprendre le rôle des classes Bootstrap, rendre le menu adaptable aux petits écrans. | Consulter la documentation Bootstrap, utiliser navbar-expand-lg et le bouton navbar-toggler|
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
