@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/TinahCarena/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** |216e00f |
+| **Dernier commit** |3e43d46 |
 
 ---
 
