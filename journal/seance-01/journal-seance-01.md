@@ -35,8 +35,8 @@ Une ligne par étape, remplie pendant le travail.
 |21:00 | 1 | Creation page liste.html | Pas trop de difficulté , juste je comprends pas meta view port| je me suis documenté |
 | | 2 | Compléter page formulaire | pas de difficulté | |
 | | 3 | Utilisation bootstrap dans les 2 page formulaire et liste| l'utilisation des class bootstrap, comprendre le rôle des classes Bootstrap, rendre le menu adaptable aux petits écrans. | Consulter la documentation Bootstrap, utiliser navbar-expand-lg et le bouton navbar-toggler|
-| | 4 | | | |
-| | 5 | | | |
+| | 4 | Capture d'ecran responsive| | |
+| | 5 | Création de la page detail.html, affichage des informations de l'équipement, ajout du statut, du bouton d'emprunt et du tableau d'historique| Comprendre comment organiser et utiliser les classes Bootstrap pour le badge et le bouton| Suivre les exemples HTML et utiliser les classes badge bg-success, btn btn-primary et table table-striped|
 | | 6 | | | |
 
 ### Questions posées par le TP
