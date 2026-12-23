@@ -32,8 +32,8 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-|21:00 | 1 | Creation page liste.html | Pas trop de difficulté | |
-| | 2 | | | |
+|21:00 | 1 | Creation page liste.html | Pas trop de difficulté , juste je comprends pas meta view port| je me suis documenté |
+| | 2 | Compléter page formulaire | pas de difficulté | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -45,10 +45,11 @@ Une ligne par étape, remplie pendant le travail.
 
 > Réponse : meta viewport indique au navigateur comment dimensionner et mettre a l'échelle la zone visible d'une page web
             thead contient ligne des colonnes et tbody contient ligne des données du tableau
-            
+
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : id identifie element html et name definit le nom de donné
+            c'est le name que PHP utilisera
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
