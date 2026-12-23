@@ -37,7 +37,7 @@ Une ligne par étape, remplie pendant le travail.
 | | 3 | Utilisation bootstrap dans les 2 page formulaire et liste| l'utilisation des class bootstrap, comprendre le rôle des classes Bootstrap, rendre le menu adaptable aux petits écrans. | Consulter la documentation Bootstrap, utiliser navbar-expand-lg et le bouton navbar-toggler|
 | | 4 | Capture d'ecran responsive| | |
 | | 5 | Création de la page detail.html, affichage des informations de l'équipement, ajout du statut, du bouton d'emprunt et du tableau d'historique| Comprendre comment organiser et utiliser les classes Bootstrap pour le badge et le bouton| Suivre les exemples HTML et utiliser les classes badge bg-success, btn btn-primary et table table-striped|
-| | 6 | | | |
+| | 6 | Personnalisation du thème Bootstrap avec les couleurs de la charte ITU| Les variables Bootstrap ne changeaient pas directement | Ajout de variables CSS et personnalisation de .btn-primary dans style.css |
 
 ### Questions posées par le TP
 
