@@ -53,7 +53,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : Le menu se replie en dessous de 992 px et aa classe navbar-expand-lg contrôle ce comportement
 
 ---
 
