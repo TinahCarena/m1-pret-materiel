@@ -18,11 +18,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | x | ☐ |
+| Formulaire HTML | ☐ | ☐ | x | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | x | ☐ | ☐ |
+| Grille Bootstrap | ☐ | ☐ | x | ☐ |
+| Tests responsive | ☐ | x | ☐ | ☐ |
 
 ---
 
@@ -32,7 +32,7 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+|21:00 | 1 | Creation page liste.html | Pas trop de difficulté | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -43,8 +43,9 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
-
+> Réponse : meta viewport indique au navigateur comment dimensionner et mettre a l'échelle la zone visible d'une page web
+            thead contient ligne des colonnes et tbody contient ligne des données du tableau
+            
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
 > Réponse :
