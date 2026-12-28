@@ -31,8 +31,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
+| | 1 |Configuration PDO SQLite, creation schema sql et initialisation de la base de donnée | Comprendre et compléter les paramètres PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION et PDO::FETCH_ASSOC |Compréhension du rôle de chaque paramètre grâce à la documentation et aux explications |
+| | 2 |Connexion a SQLite et affichage des equipemnts avec PHP | Petite confusion entre les méthodes fetch_assoc() et fetchAll() | Comprehension des méthodes PDO|
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -43,11 +43,14 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : La 1ere execution crée la base de données et ajoute les 4 équipement. La 2eme execution supprime les anciennes données et recrée les tables et insere à nouveau (equipements)
+PDO::ERRMODE_EXCEPTION detecte les erreurs sql et affiche une exeption
+Le fichier sqlite n'est pas versionné car il généré automatiqument
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : Les 2 affichent une valeur mais <?= ... ?> est une raccorcie de <?php echo ... ?>
+(int) convertit une valeur en nombre entier
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
