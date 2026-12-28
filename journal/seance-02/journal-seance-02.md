@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** |https://github.com/TinahCarena/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | |
+| **Dernier commit** |bf3dab1 |
 | **Système et version de PHP** | Windows, PHP 8.4.24|
 
 ---
