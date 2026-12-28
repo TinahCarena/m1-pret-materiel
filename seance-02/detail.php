@@ -1,51 +1,63 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet">
-    <title>Détail de l'équipement</title>
-</head>
-<body>
- <header>
-    <h1>Prêt de matériel</h1>
-     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-    <a class="navbar-brand" href="index.html">Prêt de matériel</a>
+<?php
+require __DIR__ . '/inc/db.php';
 
-    <button class="navbar-toggler" type="button"
-      data-bs-toggle="collapse" data-bs-target="#menu">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+$pdo = connecter();
 
-    <div class="collapse navbar-collapse" id="menu">
-      <ul class="navbar-nav">
-        <li class="nav-item">
-          <a class="nav-link" href="index.html">Accueil</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link active" href="liste.html">Équipements</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="formulaire.html">Nouveau prêt</a>
-        </li>
-      </ul>
-    </div>
-  </div>
-</nav>
- </header>
+$id = $_GET['id'] ?? null;
 
+if (!$id || !ctype_digit($id)) {
+    http_response_code(404);
+    exit("Équipement introuvable.");
+}
+
+$stmt = $pdo->prepare('SELECT * FROM equipements WHERE id = :id');
+$stmt->execute(['id' => $id]);
+
+$equipement = $stmt->fetch();
+
+if (!$equipement) {
+    http_response_code(404);
+    exit("Équipement introuvable.");
+}
+
+  $stmt = $pdo->prepare(
+      'SELECT * FROM prets
+      WHERE equipement_id = :equipement_id
+      ORDER BY date_sortie DESC'
+  );
+
+  $stmt->execute(['equipement_id' => $id]);
+
+  $prets = $stmt->fetchAll();
+
+  $titre = 'Détail de l’équipement';
+  $pageActive = 'liste';
+
+  require __DIR__ . '/inc/header.php';
+?>
   <main class="container my-4">
-    <a href="liste.html">Retour à la liste</a>
+    <a href="liste.php">Retour à la liste</a>
     <h2>Détail de l'équipement</h2>
-    <p>Référence : VP-001</p>
+    <p>Référence : <?= e($equipement['reference']) ?></p>
 
-    <p>Désignation : Vidéoprojecteur</p>
+    <p>Désignation : <?= e($equipement['designation']) ?></p>
 
-    <p>Statut : <span class="badge bg-success">Disponible</span></p>
-
-    <a href="formulaire.html" class="btn btn-primary">Emprunter cet équipement</a>
+    <p>
+        Statut :
+        <?php if ($equipement['etat'] === 'Disponible'): ?>
+            <span class="badge bg-success">Disponible</span>
+        <?php elseif ($equipement['etat'] === 'Prêté'): ?>
+            <span class="badge bg-warning text-dark">Prêté</span>
+        <?php else: ?>
+            <span class="badge bg-danger">En panne</span>
+        <?php endif; ?>
+    </p>
+    <?php if ($equipement['etat'] === 'Disponible'): ?>
+        <a href="formulaire.php?equipement=<?= (int) $equipement['id'] ?>"
+          class="btn btn-primary">
+            Emprunter cet équipement
+        </a>
+    <?php endif; ?>
     <h3 class="mt-4">Historique des prêts</h3>
     <table class="table table-striped table-hover">
     <thead>
@@ -57,25 +69,28 @@
         </tr>
     </thead>
     <tbody>
+    <?php if (empty($prets)): ?>
         <tr>
-            <td>Jean Rakoto</td>
-            <td>10/12/2026</td>
-            <td>15/12/2026</td>
-            <td>Terminé</td>
+            <td colspan="4" class="text-center">
+                Aucun prêt enregistré pour cet équipement.
+            </td>
         </tr>
-        <tr>
-            <td>Marie Rasoanaivo</td>
-            <td>18/12/2026</td>
-            <td>23/12/2026</td>
-            <td>En cours</td>
-        </tr>
-    </tbody>
+    <?php else: ?>
+        <?php foreach ($prets as $pret): ?>
+            <tr>
+                <td><?= e($pret['emprunteur']) ?></td>
+                <td><?= e($pret['date_sortie']) ?></td>
+                <td>
+                    <?= e($pret['date_retour_effective'] ?? $pret['date_retour_prevue']) ?>
+                </td>
+                <td>
+                    <?= $pret['date_retour_effective'] ? 'Terminé' : 'En cours' ?>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+    <?php endif; ?>
+</tbody>
 </table>
 </main>
 
-  <footer class="text-center text-muted py-3 mt-4">
-    <p>© 2026 ITUniversity</p>
-  </footer>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+<?php require __DIR__ . '/inc/footer.php'; ?>

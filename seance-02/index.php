@@ -1,11 +1,16 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
+<?php
+require __DIR__ . '/inc/db.php';
 
-</body>
-</html>
+$titre = 'Accueil';
+$pageActive = 'accueil';
+
+require __DIR__ . '/inc/header.php';
+?>
+
+<main class="container my-4">
+    <h2>Bienvenue</h2>
+    <p>Bienvenue dans l'application de gestion des prêts de matériel.</p>
+    <a href="liste.php" class="btn btn-primary">Voir les équipements</a>
+</main>
+
+<?php require __DIR__ . '/inc/footer.php'; ?>

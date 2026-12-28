@@ -33,9 +33,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 | | 1 |Configuration PDO SQLite, creation schema sql et initialisation de la base de donnée | Comprendre et compléter les paramètres PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION et PDO::FETCH_ASSOC |Compréhension du rôle de chaque paramètre grâce à la documentation et aux explications |
 | | 2 |Connexion a SQLite et affichage des equipemnts avec PHP | Petite confusion entre les méthodes fetch_assoc() et fetchAll() | Comprehension des méthodes PDO|
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
+| | 3 | création formulaire de pret, affichage dynamique des équipements dispo, validation des champs, enregistrement du pret et mis a jour de létat de l'équipement| validation coté serveur, fonctionnement des transactions SQL |Utilisation beginTransaction(), tests des erreurs et vérification de l'enregistrement du pret |
+| | 4 |Creation de la page detail d'equipement, affichage dynamique des informations et historique des prets, affichage conditionnel du bouton d'emprunt et redirection apres enregistrement | Recuperation de l'identifiant depuis l'url et affichage des prets associés à un equipement|Utilisation de $_GET, des requêtes préparées avec prepare() et execute(), de fetch() et fetchAll(), puis test de la redirection |
+| | 5 |Factorisation code html dans inc/footer.php et inc/header.php, integration de ces fichiers dans les 4 pages index, liste, formulaire,detail (.php) | gérer le lien actif du menu à travers les fichiers inclus| puis utilisation de require pour intégrer les fichiers communs|
 | | 6 | | | |
 | | 7 | | | |
 
@@ -54,11 +54,13 @@ Le fichier sqlite n'est pas versionné car il généré automatiqument
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : quand j'actualise avec F5 la page se recharge sans demander le formulaire et pas de 2e pret crée. Sans redirection le navigateur pourrait demander de renvoyer des données du formulaire qui pourrait entrainer l'enregistrement d'un doublon
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : avant la factorisation, plusieurs lignes ont été repetés dans les pages, celle de l'en tete html, menu navigation, pied de page et script bootstrap
+La difference entre include et require : si un fichier n'existe pas, include affiche un avertyissement et le script continu tandis que require provoque une erreur fatale et arrete l'execution du script
+C'est fragile car si une variable est oubliée ou mal nommée cela provoque des erreurs et affichage incorrect
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
@@ -70,12 +72,12 @@ Le fichier sqlite n'est pas versionné car il généré automatiqument
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Formulaire vide |Il y a des messages d'erreur pour ne nom, mail, et les dates obligatoires | oui|
+| E-mail invalide |Message « Adresse e-mail invalide » s'affiche  | oui|
+| Retour antérieur à la sortie | Le message « La date de retour ne peut pas être avant la date de sortie » s'affiche| oui|
+| Prêt valide : prêt enregistré, état de l'équipement modifié |Le prêt est enregistré et le vidéoprojecteur VP-001 passe de Disponible à Prêté |oui |
+| Actualisation (F5) après enregistrement | La page se recharge sans demander de renvoyer le formulaire. Aucun deuxième prêt n'est créé|oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement |Le serveur affiche « L'équipement sélectionné n'est pas disponible ». Aucun nouveau prêt n'est enregistré | oui|
 
 ---
 
