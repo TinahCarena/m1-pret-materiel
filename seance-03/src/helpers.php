@@ -14,6 +14,40 @@ function e(?string $texte): string
 function erreur(int $code, string $message): void
 {
     http_response_code($code);
-    echo $code . ' - ' . $message;
+
+    vue('erreur', [
+        'code' => $code,
+        'message' => $message,
+    ], 'Erreur ' . $code);
+}
+
+function url(string $chemin): string
+{
+    return $chemin;
+}
+
+function classe_etat(string $etat): string
+{
+    return match ($etat) {
+        'Disponible' => 'success',
+        'Prêté' => 'warning',
+        default => 'secondary',
+    };
+}
+
+function rediriger(string $chemin): void
+{
+    header('Location: ' . url($chemin));
     exit;
+}
+
+function vue(string $gabarit, array $donnees = [], string $titre = ''): void
+{
+    extract($donnees);
+
+    ob_start();
+    require RACINE . '/templates/' . $gabarit . '.php';
+    $contenu = ob_get_clean();
+
+    require RACINE . '/templates/layout.php';
 }

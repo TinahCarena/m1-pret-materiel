@@ -1,29 +1,10 @@
-<?php
-require __DIR__ . '/inc/db.php';
+<h2>Bienvenue</h2>
 
-$titre = 'Accueil';
-$pageActive = 'accueil';
+<p>Bienvenue dans l'application de gestion des prêts de matériel.</p>
 
-require __DIR__ . '/inc/header.php';
+<h4>État du matériel</h4>
 
-$pdo = connecter();
-
-$stmt = $pdo->query(
-    'SELECT etat, COUNT(*) AS total
-     FROM equipements
-     GROUP BY etat'
-);
-
-$statistiques = $stmt->fetchAll();
-?>
-
-<main class="container my-4">
-    <h2>Bienvenue</h2>
-    <p>Bienvenue dans l'application de gestion des prêts de matériel.</p>
-   
-    <h4>État du matériel</h4>
-
-    <div class="row g-3 mb-4">
+<div class="row g-3 mb-4">
     <?php foreach ($statistiques as $stat) : ?>
         <div class="col-md-4">
             <div class="card shadow-sm border-0 h-100">
@@ -44,6 +25,3 @@ $statistiques = $stmt->fetchAll();
         </div>
     <?php endforeach; ?>
 </div>
-</main>
-
-<?php require __DIR__ . '/inc/footer.php'; ?>

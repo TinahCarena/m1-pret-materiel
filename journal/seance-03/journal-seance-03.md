@@ -35,14 +35,14 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | | 1 |Creation point d'entrée unique public/index.php, observation des http, creation chemin_courat() et db.php. Deplacement de la fonction e() dans helpers.php. Test connexion sqlite | Avertissement liés a REQUEST_URI absent lors du test en ligne de commande |Utilisation de $_SERVER['REQUEST_URI'] ?? '/' pour éviter les avertissements et création d'un fichier temporaire test-db.php pour tester la connexion et vérifier que les deux appels réutilisent la même connexion PDO |
-| | 2 |Creation de la table des routes, du routeur et des actions provisoires.
-Ajout dans public/index.php et tests des routes GET et POST |Fonction errur() inexistante au debut, double declaration de e(): affichage successif des erreurs 405 et 404 |Suppresson de la 2e declaration de e() , creation d'une fonction erreur() provisioire avec http_response_code() et exit, puis validation des six tests |
-| | 3 | | | |
+| | 2 |Creation de la table des routes, du routeur et des actions provisoires. Ajout dans public/index.php et tests des routes GET et POST | Fonction errur() inexistante au debut, double declaration de e(): affichage successif des erreurs 405 et 404 | Suppresson de la 2e declaration de e() , creation d'une fonction erreur() provisioire avec http_response_code() et exit, puis validation des six tests |
+| | 3 | Migrations des anciennes pages vers la nouvelle architecture. Creation des actions et des templates, mis en place du layout commun, du formulaire GET/POST et gestion erreurs 404 et 405. Mis a jour init.php et suppression des a,ciens fichiers | Affichage liée a bootstrap et absence du template erreur 404 | Ajout de bootstrap dans layout.php, creation templates/erreur.php |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
+
 
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
@@ -61,7 +61,14 @@ intval c'est pour transformer l'identifiant récupéré dans l'url en nombre ent
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : Un fichier pulic/index.php.
+c'est le point d'entrée unique de l'app
+> Chaque ancien fichier contenait : 
+header.php: l'en tete et navigation maintenant dans layout.php
+footer.php: pied de page maintenant dans layout
+db.php: connexion a la base maintenant dans src/db.php
+Et les anciennnes pages liste, detail, formulaire; leur affichage est maintenant dans templates/
+et leur traitement dans src/actions.php
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
