@@ -37,6 +37,17 @@
         </div>
     </header>
 
+    <main class="container my-4">
+
+        <?php if (!empty($_SESSION['message'])): ?>
+            <div class="alert alert-success">
+                <?= e($_SESSION['message']) ?>
+            </div>
+            <?php unset($_SESSION['message']); ?>
+        <?php endif; ?>
+
+    </main>
+
     <?= $contenu ?>
 
     <footer class="text-center text-muted py-3 mt-4 border-top">

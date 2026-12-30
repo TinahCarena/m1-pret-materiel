@@ -19,6 +19,8 @@ function erreur(int $code, string $message): void
         'code' => $code,
         'message' => $message,
     ], 'Erreur ' . $code);
+
+    exit;
 }
 
 function url(string $chemin): string

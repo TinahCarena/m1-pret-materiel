@@ -190,7 +190,8 @@ function action_enregistrer(): void
 
             $pdo->commit();
 
-            // Redirection vers la fiche de l'équipement
+            $_SESSION['message'] = 'Prêt enregistré';
+
             rediriger('/equipements/' . (int) $equipement);
 
         } catch (Throwable $e) {
@@ -267,6 +268,8 @@ function action_retour(int $id): void
         ]);
 
         $pdo->commit();
+
+        $_SESSION['message'] = 'Retour du matériel enregistré';
 
         rediriger('/equipements/' . (int) $pret['equipement_id']);
 
