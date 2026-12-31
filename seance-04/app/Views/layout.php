@@ -46,9 +46,9 @@
             <?php unset($_SESSION['message']); ?>
         <?php endif; ?>
 
+        <?= $contenu ?>
     </main>
 
-    <?= $contenu ?>
 
     <footer class="text-center text-muted py-3 mt-4 border-top">
         <p>Application de gestion de matériel</p>

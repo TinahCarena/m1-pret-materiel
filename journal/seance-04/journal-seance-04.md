@@ -34,10 +34,10 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | | 1 | Creation de la classe database et du modele Equipement avec les methodes de recherche, de récupération et de vérification des équipements | difference entre le type de retour array\|false dans le tp et ?array dans mon code | Comprehension de la difference et utilisation de ?array avec return $equipement ?: null; |
-| | 2 | | | |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
+| | 2 | Creation de l'autoloader, deplacement de config.php et test du charment automatique | erreur chemin config lors test init.php | |
+| | 3 | Creation des classes Request, router et Controller , mis en place des routes et des controleurs. Deplacement des vues dans app/Views/ et verification fonctionnement des differentes pages| Avertissement concernant la variable $code dans page d'erreur 404 | transmission des variable code et message depuis erreur() du controleir de base vers vue |
+| | 4 | Creation du fichier tests/modeles.php et executions des 11 tests sur les models | avertissement lors de la suppression de la base temporaire | Fermeture de la connexion PDOavant la suppression du fichier |
+| | 5 | Ajout de la regle de 14 jours , ajout d'un test et verification des dependances | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -51,40 +51,41 @@ La connexion est conservée dans une propriété statique pour eviter de creer p
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse :
+> Réponse : PHP appelle automatiquement quand une classe qui n'a encore été chargé
+Si le nom du fichier ne correspond pas au nom de la classe PHP ne trouve pas la classe et affiche une erreur
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-> Réponse :
+> Réponse : Elle est publique pour etre appelé dans les autres classes. Regrouper la validation dans le modèle evite de repeter le code et simplifie les controleurs
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse : Les pages, formulaires et routes ne pas testés car les tests verifient uniquement les models sans navigateur
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
-> Réponse :
-
+> Réponse : La regle des 14jours a demandé de modifier 2 fichiers: app/Models/Pret.php et tests/modeles.php
+En seance 2 il a fallu modifier plusieurs pages. en MVC la regle est centralisée dans le model donc la modification est plus simple
 ---
 
 ## 3. Résultats de `php tests/modeles.php` et audit des dépendances (partie 5)
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | | |
-| `grep -rn "Database" app/Controllers app/Views` | | |
-| `grep -rnE "echo|<html|<div" app/Models` | | |
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
+| Nombre de vérifications écrites et nombre réussies | 12 verifications, 12 reussies | oui |
+| `grep -rn "Database" app/Controllers app/Views` |Pas de resultat | oui |
+| `grep -rnE "echo|<html|<div" app/Models` | aucun resultat| oui |
+| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | aucun resultat | oui |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | les 4 codes verifiés | oui |
 
 ---
 
 ## 4. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :
-- **Même modification dans la séance 2 : fichiers concernés** :
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** : limite 14j dans Pret.php et test dans tests/modeles.php
+- **Même modification dans la séance 2 : fichiers concernés** : il a fallu modifier plusieurs pages contenant la logique du pret
 - **Conclusion sur la séparation des responsabilités** :
-
+MVC facilite les modifications grace a la separation des responsabilités
 ---
 
 ## 5. Journal IA

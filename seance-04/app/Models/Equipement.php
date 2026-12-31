@@ -5,7 +5,7 @@ use App\Core\Database;
 
 class Equipement
 {
-    public static function trouver(int $id): array
+    public static function trouver(int $id): ?array
     {
         $stmt = Database::connexion()->prepare('SELECT * FROM equipements WHERE id = :id');
         $stmt->execute([':id' => $id]);
