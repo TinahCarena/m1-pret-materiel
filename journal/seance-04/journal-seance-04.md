@@ -38,7 +38,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | | 3 | Creation des classes Request, router et Controller , mis en place des routes et des controleurs. Deplacement des vues dans app/Views/ et verification fonctionnement des differentes pages| Avertissement concernant la variable $code dans page d'erreur 404 | transmission des variable code et message depuis erreur() du controleir de base vers vue |
 | | 4 | Creation du fichier tests/modeles.php et executions des 11 tests sur les models | avertissement lors de la suppression de la base temporaire | Fermeture de la connexion PDOavant la suppression du fichier |
 | | 5 | Ajout de la regle de 14 jours , ajout d'un test et verification des dependances | | |
-| | 6 | | | |
+| | 6 | Création d'une API pour afficher les équipements au format JSON | Pas de difficulté | |
 
 ### Questions posées par le TP
 
@@ -94,13 +94,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 5 niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : j'ai ajouté la regle des 14 jours
+- **Prompt envoyé** : Comment ajouter et tester la regle des 14 jours
+- **Réponse retenue (résumé)** : Ajouter la regle dans Pret.php et un test dans tests/modeles.php
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : Vérification de la syntaxe, 12 tests réussis et trois audits sans résultat.
+- **Apprentissage (une phrase, avec vos mots)** : les regles de gestion doivent etres placés dans le modele
 
 ### Échange n° 2
 
@@ -122,16 +122,16 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+|  | | | |
 
 ---
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : Defi C
+- **Démarche suivie** : Ajout de la méthode json() dans Controller, création de la méthode api() dans EquipementController et ajout de la route /api/equipements
 - **Résultat** (captures dans `journal/seance-04/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** : L'API affiche uniquement la liste des équipements. Les autres fonctionnalités ne sont pas encore disponibles dans cette API
 
 ---
 
@@ -139,11 +139,14 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
 
-> 
+> modele : communique avec la base de donnée
+la vue : affiche information a l'utilisateur
+controleur : appele le modele et choisit la vue a afficher
 
 **2. Deux règles de dépendance entre modèle, vue et contrôleur**
 
-> 
+> le modele ne contient pas d'html
+la vue n'accede pas directement a la base de donnée
 
 **3. Rôle du chargeur automatique et association d'une classe à un fichier**
 
@@ -151,39 +154,41 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **4. Pourquoi tester un modèle sans passer par le navigateur ?**
 
-> 
+> pour verifier que les données fonctionnent sans ouvrir le navigateur
 
 **5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
 
-> 
+> statis : s'appelle directement avec le nom de la base
+instance : s'appelle avec un objet 
 
 **6. Deux limites de ce MVC fait maison**
 
-> 
+> Il faut ecrire soi meme le routeur et autres fonctionnalités
+Il offre moins de fonctionnalités qu'un framework 
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : le role du modele, vue, controleur
+- **Une notion encore floue** : fonctionnement du chargeur automatique
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :echo json_encode($donnees, JSON_UNESCAPED_UNICODE); — fichier app/Core/Controller.php
+- **Part du travail assistée par l'IA** (estimation en %) : 50%
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 5** :
+  1. routage des url
+  2. lecture des requetes HTTP
+  3. rendu des vues
+- **Question à poser en début de séance 5** : comment eviter d'ecrire soi meme ces donctionnalités
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | x | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | x | ☐ | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | x | ☐ |
+| Écrire un test automatisé simple | ☐ | ☐ | x | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | x | ☐ | ☐ |
 
 ---
 

@@ -35,4 +35,9 @@ class EquipementController extends Controller
             'prets' => $prets,
         ]);
     }
+
+    public function api(): void
+    {
+        $this->json(Equipement::tous());
+    }
 }
